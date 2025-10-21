@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event Management System</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      padding: 1em 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    header ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      padding: 0;
+      margin: 0;
+    }
+
+    header ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+
+    header ul li a:hover {
+      color: #ffff66;
+      text-shadow: 1px 1px 5px black;
+    }
+
+    .container {
+      padding: 3em 2em;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 4em 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-in-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 1em;
+    }
+
+    /* Events Grid */
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5em;
+    }
+
+    .event-card {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 1em;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1em;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ee0979, #ff6a00);
+      color: white;
+      padding: 0.6em 1.4em;
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* About Section */
+    .about-section img {
+      width: 300px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 1em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form,
+    .booking-form {
+      background-color: #ffffffcc;
+      padding: 2em;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7em;
+      margin-bottom: 1em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 1.5em 0;
+      margin-top: 2em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <ul>
+    <li><a href="#home">Home</a></li>               
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul>
+</header>
+
+<main>
+
+  <!-- Home Section -->
+  <section id="home" class="container">
+    <h1>🎉 Welcome to Our Event Management System 🎉</h1>
+    <p style="text-align: center; font-size: 1.2em;">
+      We make your events unforgettable – weddings, birthdays, concerts, and more!
+    </p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container about-section">
+    <h2>About Us</h2>
+    <img src="images/about.jpg" alt="Our Team">
+    <p style="text-align: center;">
+      We are a professional event management company offering personalized planning for weddings, birthdays,
+      corporate events, and concerts. Our passion is turning your vision into vibrant reality!
+    </p>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events" class="container">
+    <h2>Upcoming Events</h2>
+    <div class="events">
+      <div class="event-card">
+        <h3>Marriage Ceremony</h3>
+        <img src="images/marriage.jpg" alt="Marriage Event">
+        <p>Celebrate your special day with our premium wedding services.</p>
+        <strong>Price: $5000</strong><br>
+        <a href="#booking" class="btn">Book Now</a>
+      </div>
+
+      <div class="event-card">
+        <h3>Birthday Bash</h3>
+        <img src="images/birthday.jpg" alt="Birthday Event">
+        <p>Throw the perfect birthday party with themes, games, and cake!</p>
+        <strong>Price: $1500</strong><br>
+        <a href="#booking" class="btn">Book Now</a>
+      </div>
+
+      <div class="event-card">
+        <h3>Corporate Seminar</h3>
+        <img src="images/seminar.jpg" alt="Seminar Event">
+        <p>Host professional seminars with AV, catering, and logistics covered.</p>
+        <strong>Price: $3000</strong><br>
+        <a href="#booking" class="btn">Book Now</a>
+      </div>
+
+      <div class="event-card">
+        <h3>Concert Night</h3>
+        <img src="images/concert.jpg" alt="Concert Event">
+        <p>Full-scale concert planning with sound, lighting, and artist booking.</p>
+        <strong>Price: $8000</strong><br>
+        <a href="#booking" class="btn">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form class="contact-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="container">
+    <h2>Book an Event</h2>
+    <form class="booking-form">
+      <label for="event">Select Event</label>
+      <select id="event" name="event" required>
+        <option value="">--Choose an event--</option>
+        <option value="marriage">Marriage Ceremony</option>
+        <option value="birthday">Birthday Party</option>
+        <option value="seminar">Corporate Seminar</option>
+        <option value="concert">Concert Night</option>
+      </select>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required>
+
+      <label for="date">Preferred Date</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" name="contact" required>
+
+      <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 Event Management System. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Simple Animation on Scroll -->
+<script>
+  const sections = document.querySelectorAll('section');
+
+  function reveal() {
+    const windowHeight = window.innerHeight;
+    sections.forEach(sec => {
+      const sectionTop = sec.getBoundingClientRect().top;
+      if (sectionTop < windowHeight - 100) {
+        sec.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', reveal);
+  window.addEventListener('load', reveal);
+</script>
+
+</body>
+</html>
